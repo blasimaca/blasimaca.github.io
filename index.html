@@ -128,6 +128,9 @@ dialog::backdrop{background:rgba(43,33,27,.6)}
 dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,237,228,.92);font:500 22px "Inter Tight",sans-serif;color:var(--esp);cursor:pointer;z-index:2}
 dialog .in{padding:18px 22px 24px;display:grid;gap:4px}
 dialog .soon{font-size:12px;color:var(--mut)}
+dialog.wide{width:min(960px,calc(100% - 32px))}
+.yt{position:relative;aspect-ratio:16/9;background:#000}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 dialog h3{font-size:30px}
 </style>
 </head>
@@ -204,7 +207,7 @@ dialog h3{font-size:30px}
       <p>El post partido desde SportsCenter: resumen, highlights, conexión con el campo de juego y análisis del partido.</p>
       <p class="vs">Pumas vs. Sudáfrica</p>
     </div>
-    <button data-v="sc">Ver clip<span class="play"></span></button>
+    <button data-v="sc">Ver video<span class="play"></span></button>
   </div>
 </div></section>
 
@@ -261,7 +264,7 @@ for(const [key,tabs] of Object.entries(sets)){
  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...bar.children].indexOf(b))});
  show(0);
 }
-V.sc={id:'sc',h:'SportsCenter',y:'2026',c:'Post partido Pumas vs. Sudáfrica',k:'n',img:'img/estudio-rojo.jpg'};
+V.sc={id:'sc',h:'SportsCenter',y:'2026',c:'Post partido Pumas vs. Sudáfrica',k:'n',img:'img/estudio-rojo.jpg',yt:'or635Y-8P1c'};
 
 const vl=[['Final URBA Top 14','2026','l','https://www.instagram.com/reel/Dfh_8cryJ0z/','Newman campeón · Instagram','img/final-urba.jpg','55% 50%'],['Semi URBA Top 14','2026','r','https://www.instagram.com/reel/DfPsmrDxOe-/','CASI vs. Hindú · Instagram','img/semi-urba.jpg','58% 50%'],['Los Pumas en Salta','2025','t','https://www.instagram.com/reel/DMdrwtIprXj/','Pumas vs. Uruguay · Instagram','img/pumas-salta.jpg','68% 50%']];
 const reel=document.getElementById('reel');
@@ -274,10 +277,13 @@ reel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();g
 
 const dlg=document.getElementById('dlg');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const o=V[b.dataset.v];if(!o)return;
- document.getElementById('dlg-thumb').innerHTML=thumb(o.k,0,o.img);
+ dlg.classList.toggle('wide',!!o.yt);
+ document.getElementById('dlg-thumb').innerHTML=o.yt?`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${o.yt}?autoplay=1&rel=0" title="${o.h}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:thumb(o.k,0,o.img);
+ const so=dlg.querySelector('.soon');so.innerHTML=o.yt?`<a href="https://youtu.be/${o.yt}" target="_blank" rel="noopener">Ver en YouTube ↗</a>`:'Video próximamente';
  document.getElementById('dlg-t').textContent=o.h;document.getElementById('dlg-m').textContent=o.c+' · '+o.y;
  dlg.showModal?dlg.showModal():dlg.setAttribute('open','')});
 document.getElementById('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('close',()=>{document.getElementById('dlg-thumb').innerHTML=''});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 }
 </script>
