@@ -239,12 +239,12 @@ const art=(k,v)=>{const [a,b]=P[k],id='g'+(n++);
 const thumb=(k,v,img)=>`<span class="thumb">${img?`<img src="${img}" alt="" loading="lazy">`:art(k,v)}<span class="play"></span></span>`;
 
 const V={};
-const card=(o,v)=>{V[o.id]=o;let t=thumb(o.k,v,o.img);if(o.yt&&!o.img)t=t.replace('<span class="play">',`<img class="ytt" src="https://i.ytimg.com/vi/${o.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">`);return `<button class="vid" data-v="${o.id}">${t}<span class="cap"><h3>${o.h}</h3><small>${o.y}</small></span><span class="cat">${o.c}</span></button>`};
+const card=(o,v)=>{V[o.id]=o;let t=thumb(o.k,v,o.img);if(o.yt&&!o.img)t=t.replace('<span class="play">',`<img${o.z?' class="ytt"':''} src="https://i.ytimg.com/vi/${o.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">`);return `<button class="vid" data-v="${o.id}">${t}<span class="cap"><h3>${o.h}</h3><small>${o.y}</small></span><span class="cat">${o.c}</span></button>`};
 
 const sets={
  scrum:[
   {tab:'Las joyitas de Maca',note:'Una mirada diferente de lo mejor del rugby del fin de semana. Del Top 14 de la URBA al rugby internacional.',items:[
-   {h:'Joyitas del Nations Championship',y:'2026',k:'n'},{h:'Joyitas URBA Top 14',y:'2026',k:'n',yt:'x6R5rTDRXtE'},{h:'Joyitas SVNS World Championship',y:'2026',k:'n',yt:'jfN5gUC6Kqg'}]},
+   {h:'Joyitas del Nations Championship',y:'2026',k:'n'},{h:'Joyitas URBA Top 14',y:'2026',k:'n',yt:'x6R5rTDRXtE',z:1},{h:'Joyitas SVNS World Championship',y:'2026',k:'n',yt:'jfN5gUC6Kqg'}]},
   {tab:'Opinión',note:'Intervenciones en la mesa sobre partidos y temas de la semana.',items:[
    {h:'Análisis de partido',y:'2026',k:'r'},{h:'Tema de la semana',y:'2026',k:'r'},{h:'Análisis de partido',y:'2025',k:'r'}]},
   {tab:'Entrevistas',note:'Presentación de invitados y preguntas en estudio.',items:[
