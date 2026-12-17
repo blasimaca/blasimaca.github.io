@@ -107,7 +107,7 @@ img.ph,.thumb img,.banner img,.ticket img{filter:saturate(.8) sepia(.07) contras
 .ticket button:focus-visible{outline:2px solid var(--esp);outline-offset:-4px}
 .ticket .play{position:static;border-color:var(--esp)}
 .ticket .play::after{border-left-color:var(--esp)}
-@media(max-width:700px){.ticket{grid-template-columns:minmax(0,1fr) 150px}.ticket>img{display:none}}
+@media(max-width:700px){.ticket{grid-template-columns:minmax(0,1fr) 150px}.ticket>img{grid-column:1/-1;height:auto;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--esp);object-position:40% 18%}}
 @media(max-width:560px){.ticket{grid-template-columns:minmax(0,1fr)}.ticket .main{border-right:0;border-bottom:1px dashed var(--esp)}.ticket button{padding:18px}}
 
 .reel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,210px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
