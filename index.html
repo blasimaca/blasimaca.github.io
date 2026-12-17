@@ -63,6 +63,7 @@ img.ph,.thumb img,.banner img,.ticket img{filter:saturate(.8) sepia(.07) contras
 @media(max-width:600px){.banner img{aspect-ratio:4/3}}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .vid:hover .thumb img{transform:scale(1.03)}
+.thumb img.ytt{transform:scale(1.36)}.vid:hover .thumb img.ytt{transform:scale(1.4)}
 .p2{inset:52% 0 -4% 54%;padding:8px 8px 30px}.p2 span{bottom:8px!important;left:10px!important}
 .photo span{position:absolute;left:14px;bottom:14px;font-size:12px;color:var(--mut)}
 .tape{background:rgba(216,200,176,.7);height:24px;width:96px;clip-path:polygon(3% 0,97% 4%,100% 30%,96% 52%,100% 78%,97% 100%,2% 96%,0 70%,4% 48%,0 22%)}
@@ -238,7 +239,7 @@ const art=(k,v)=>{const [a,b]=P[k],id='g'+(n++);
 const thumb=(k,v,img)=>`<span class="thumb">${img?`<img src="${img}" alt="" loading="lazy">`:art(k,v)}<span class="play"></span></span>`;
 
 const V={};
-const card=(o,v)=>{V[o.id]=o;let t=thumb(o.k,v,o.img);if(o.yt&&!o.img)t=t.replace('<span class="play">',`<img src="https://i.ytimg.com/vi/${o.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">`);return `<button class="vid" data-v="${o.id}">${t}<span class="cap"><h3>${o.h}</h3><small>${o.y}</small></span><span class="cat">${o.c}</span></button>`};
+const card=(o,v)=>{V[o.id]=o;let t=thumb(o.k,v,o.img);if(o.yt&&!o.img)t=t.replace('<span class="play">',`<img class="ytt" src="https://i.ytimg.com/vi/${o.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">`);return `<button class="vid" data-v="${o.id}">${t}<span class="cap"><h3>${o.h}</h3><small>${o.y}</small></span><span class="cat">${o.c}</span></button>`};
 
 const sets={
  scrum:[
