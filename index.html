@@ -245,9 +245,7 @@ const sets={
  scrum:[
   {tab:'Las joyitas de Maca',note:'Una mirada diferente de lo mejor del rugby del fin de semana. Del Top 14 de la URBA al rugby internacional.',items:[
    {h:'Joyitas del Nations Championship',y:'2026',k:'n',yt:'kOONf8p9Qdo'},{h:'Joyitas URBA Top 14',y:'2026',k:'n',yt:'x6R5rTDRXtE',z:1},{h:'Joyitas SVNS World Championship',y:'2026',k:'n',yt:'jfN5gUC6Kqg'}]},
-  {tab:'Opinión',note:'Intervenciones en la mesa sobre partidos y temas de la semana.',items:[
-   {h:'Análisis de partido',y:'2026',k:'r'},{h:'Tema de la semana',y:'2026',k:'r'},{h:'Análisis de partido',y:'2025',k:'r'}]},
-  {tab:'Entrevistas',note:'Presentación de invitados y preguntas en estudio.',items:[
+  {tab:'Entrevistas',hidden:1,note:'Presentación de invitados y preguntas en estudio.',items:[
    {h:'Entrevista a invitado',y:'2026',k:'t'},{h:'Entrevista a invitado',y:'2025',k:'t'},{h:'Entrevista a invitado',y:'2025',k:'t'}]}
  ],
  campo:[
@@ -260,7 +258,7 @@ const sets={
  ]
 };
 let c=0;
-for(const [key,tabs] of Object.entries(sets)){
+for(const [key,all] of Object.entries(sets)){const tabs=all.filter(t=>!t.hidden);
  const bar=document.querySelector(`[data-set="${key}"]`),grid=document.getElementById(key+'-grid'),note=document.getElementById(key+'-note');
  tabs.forEach(t=>t.items.forEach(i=>{i.id='v'+(c++);i.c=i.c||(key==='scrum'?'TV · Rugby':'Rugby')}));
  bar.innerHTML=tabs.map((t,i)=>`<button role="tab" id="${key}-t${i}" aria-selected="${i===0}">${t.tab}${t.yr?`<small>${t.yr}</small>`:''}</button>`).join('');
