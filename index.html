@@ -243,7 +243,7 @@ const art=(k,v)=>{const [a,b]=P[k],id='g'+(n++);
 const thumb=(k,v,img)=>`<span class="thumb">${img?`<img src="${img}" alt="" loading="lazy">`:art(k,v)}<span class="play"></span></span>`;
 
 const V={};
-const card=(o,v)=>{V[o.id]=o;let t=thumb(o.k,v,o.img);if(o.yt&&!o.img)t=t.replace('<span class="play">',`<img${o.z?' class="ytt"':''} src="https://i.ytimg.com/vi/${o.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">`);if(!o.yt&&!o.img)t=t.replace('<span class="play"></span>','<span class="soonb"><i></i>Calentando en el banco</span>');return `<button class="vid" data-v="${o.id}">${t}<span class="cap"><h3>${o.h}</h3><small>${o.y}</small></span><span class="cat">${o.c}</span></button>`};
+const card=(o,v)=>{V[o.id]=o;let t=thumb(o.k,v,o.img);if(o.yt&&!o.img)t=t.replace('<span class="play">',`<img${o.z?' class="ytt"':''} src="https://i.ytimg.com/vi/${o.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">`);if(!o.yt&&!o.img)t=t.replace('<span class="play"></span>','<span class="soonb"><i></i>Muy pronto</span>');return `<button class="vid" data-v="${o.id}">${t}<span class="cap"><h3>${o.h}</h3><small>${o.y}</small></span><span class="cat">${o.c}</span></button>`};
 
 const sets={
  scrum:[
@@ -285,7 +285,7 @@ const dlg=document.getElementById('dlg');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const o=V[b.dataset.v];if(!o)return;
  dlg.classList.toggle('wide',!!o.yt);
  document.getElementById('dlg-thumb').innerHTML=o.yt?`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${o.yt}?autoplay=1&rel=0&cc_load_policy=0&iv_load_policy=3&hl=es&cc_lang_pref=es" title="${o.h}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:thumb(o.k,0,o.img);
- const so=dlg.querySelector('.soon');so.innerHTML=o.yt?`<a href="https://youtu.be/${o.yt}" target="_blank" rel="noopener">Ver en YouTube ↗</a>`:'Este video está calentando en el banco: entra a la cancha muy pronto.';
+ const so=dlg.querySelector('.soon');so.innerHTML=o.yt?`<a href="https://youtu.be/${o.yt}" target="_blank" rel="noopener">Ver en YouTube ↗</a>`:'Este video se está subiendo y en breve va a estar listo. ¡Volvé pronto!';
  document.getElementById('dlg-t').textContent=o.h;document.getElementById('dlg-m').textContent=o.c+' · '+o.y;
  dlg.showModal?dlg.showModal():dlg.setAttribute('open','')});
 document.getElementById('close').addEventListener('click',()=>dlg.close());
