@@ -94,6 +94,10 @@ img.ph,.thumb img,.banner img,.ticket img{filter:saturate(.8) sepia(.07) contras
 .cap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .cap h3{font-size:19px;line-height:1.1;letter-spacing:-.03em}
 .cap small{font-size:12px;color:var(--mut);white-space:nowrap}
+.soonb{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(243,237,228,.92);color:var(--esp);font:600 11px "Inter Tight",sans-serif;letter-spacing:.01em}
+.soonb i{width:6px;height:6px;border-radius:50%;background:#B5452F;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.soonb i{animation:none}}
 .cat{display:block;font-size:12px;color:var(--mut);margin-top:4px}
 
 .ticket{display:grid;grid-template-columns:190px minmax(0,1fr) 170px;margin:0 auto;border:1px solid var(--esp)}
@@ -239,7 +243,7 @@ const art=(k,v)=>{const [a,b]=P[k],id='g'+(n++);
 const thumb=(k,v,img)=>`<span class="thumb">${img?`<img src="${img}" alt="" loading="lazy">`:art(k,v)}<span class="play"></span></span>`;
 
 const V={};
-const card=(o,v)=>{V[o.id]=o;let t=thumb(o.k,v,o.img);if(o.yt&&!o.img)t=t.replace('<span class="play">',`<img${o.z?' class="ytt"':''} src="https://i.ytimg.com/vi/${o.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">`);return `<button class="vid" data-v="${o.id}">${t}<span class="cap"><h3>${o.h}</h3><small>${o.y}</small></span><span class="cat">${o.c}</span></button>`};
+const card=(o,v)=>{V[o.id]=o;let t=thumb(o.k,v,o.img);if(o.yt&&!o.img)t=t.replace('<span class="play">',`<img${o.z?' class="ytt"':''} src="https://i.ytimg.com/vi/${o.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">`);if(!o.yt&&!o.img)t=t.replace('<span class="play"></span>','<span class="soonb"><i></i>Calentando en el banco</span>');return `<button class="vid" data-v="${o.id}">${t}<span class="cap"><h3>${o.h}</h3><small>${o.y}</small></span><span class="cat">${o.c}</span></button>`};
 
 const sets={
  scrum:[
@@ -250,7 +254,7 @@ const sets={
  ],
  campo:[
   {tab:'URBA Top 14',yr:'2022–26',note:'Al pie del campo de juego durante cinco temporadas en el mejor rugby de Buenos Aires: temporada regular, playoffs, semifinales y finales.',items:[
-   {h:'Semifinal URBA Top 14',y:'2026',k:'r',c:'CASI vs. Hindú · campo de juego',yt:'W53_2KCj5C0'},{h:'Final URBA Top 14',y:'2026',k:'r',c:'Newman vs. Hindú · campo de juego',yt:'kmOneoC3mio'},{h:'Fase regular',y:'2022–25',k:'r',c:'Campo de juego'}]},
+   {h:'Semifinal URBA Top 14',y:'2026',k:'r',c:'CASI vs. Hindú · campo de juego',yt:'W53_2KCj5C0'},{h:'Final URBA Top 14',y:'2026',k:'r',c:'Newman vs. Hindú · campo de juego',yt:'kmOneoC3mio'},{h:'Fase regular',y:'2022–25',k:'r',c:'Campo de juego',hidden:1}]},
   {tab:'Super Rugby Américas',yr:'2023–26',note:'Campo de juego desde 2023. En 2026, la semifinal Dogos vs. Tarucas en Córdoba.',items:[
    {h:'Dogos vs. Tarucas',y:'2026',k:'t',c:'Semifinal · Córdoba'},{h:'Fase regular',y:'2025',k:'t',c:'Campo de juego'},{h:'Fase regular',y:'2023–24',k:'t',c:'Campo de juego'}]},
   {tab:'Los Pumas',yr:'primer cap · 2025',note:'Mi primer cap: Pumas vs. Uruguay, ventana de julio 2025, estadio Padre Ernesto Martearena, Salta. Cobertura del seleccionado uruguayo.',items:[
@@ -262,7 +266,7 @@ for(const [key,all] of Object.entries(sets)){const tabs=all.filter(t=>!t.hidden)
  const bar=document.querySelector(`[data-set="${key}"]`),grid=document.getElementById(key+'-grid'),note=document.getElementById(key+'-note');
  tabs.forEach(t=>t.items.forEach(i=>{i.id='v'+(c++);i.c=i.c||(key==='scrum'?'TV · Rugby':'Rugby')}));
  bar.innerHTML=tabs.map((t,i)=>`<button role="tab" id="${key}-t${i}" aria-selected="${i===0}">${t.tab}${t.yr?`<small>${t.yr}</small>`:''}</button>`).join('');
- const show=i=>{bar.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));note.textContent=tabs[i].note;grid.innerHTML=tabs[i].items.map(o=>card(o,0)).join('')};
+ const show=i=>{bar.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));note.textContent=tabs[i].note;grid.innerHTML=tabs[i].items.filter(o=>!o.hidden).map(o=>card(o,0)).join('')};
  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...bar.children].indexOf(b))});
  show(0);
 }
@@ -281,7 +285,7 @@ const dlg=document.getElementById('dlg');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const o=V[b.dataset.v];if(!o)return;
  dlg.classList.toggle('wide',!!o.yt);
  document.getElementById('dlg-thumb').innerHTML=o.yt?`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${o.yt}?autoplay=1&rel=0&cc_load_policy=0&iv_load_policy=3&hl=es&cc_lang_pref=es" title="${o.h}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:thumb(o.k,0,o.img);
- const so=dlg.querySelector('.soon');so.innerHTML=o.yt?`<a href="https://youtu.be/${o.yt}" target="_blank" rel="noopener">Ver en YouTube ↗</a>`:'Video próximamente';
+ const so=dlg.querySelector('.soon');so.innerHTML=o.yt?`<a href="https://youtu.be/${o.yt}" target="_blank" rel="noopener">Ver en YouTube ↗</a>`:'Este video está calentando en el banco: entra a la cancha muy pronto.';
  document.getElementById('dlg-t').textContent=o.h;document.getElementById('dlg-m').textContent=o.c+' · '+o.y;
  dlg.showModal?dlg.showModal():dlg.setAttribute('open','')});
 document.getElementById('close').addEventListener('click',()=>dlg.close());
