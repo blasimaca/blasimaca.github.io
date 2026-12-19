@@ -81,8 +81,8 @@ img.ph,.thumb img,.banner img,.ticket img{filter:saturate(.8) sepia(.07) contras
 .intro{font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.035em;line-height:1.15;color:var(--ox);margin-bottom:30px}
 .lead{font-size:18px;font-weight:500;line-height:1.45;letter-spacing:-.01em;margin-bottom:32px}
 
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
-@media(max-width:820px){.grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(230px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.grid>*{scroll-snap-align:start}}
+.grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px) / 3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.grid>*{scroll-snap-align:start}
+@media(max-width:820px){.grid{grid-auto-columns:minmax(230px,78%)}}
 .vid{all:unset;cursor:pointer;display:block}
 .vid:focus-visible{outline:2px solid var(--esp);outline-offset:4px}
 .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;display:block;background:#ddd}
@@ -269,8 +269,13 @@ for(const [key,all] of Object.entries(sets)){const tabs=all.filter(t=>!t.hidden)
  tabs.forEach(t=>t.items.forEach(i=>{i.id='v'+(c++);i.c=i.c||(key==='scrum'?'TV · Rugby':'Rugby')}));
  bar.innerHTML=tabs.map((t,i)=>`<button role="tab" id="${key}-t${i}" aria-selected="${i===0}">${t.tab}${t.yr?`<small>${t.yr}</small>`:''}</button>`).join('');
  const show=i=>{bar.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));note.textContent=tabs[i].note;grid.innerHTML=tabs[i].items.filter(o=>!o.hidden).map(o=>card(o,0)).join('')};
- bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...bar.children].indexOf(b))});
- show(0);
+ const nav=document.createElement('div');nav.className='rc';nav.innerHTML='<button aria-label="Anterior">←</button><button aria-label="Siguiente">→</button>';grid.after(nav);
+ const fitG=()=>{nav.style.display=grid.scrollWidth>grid.clientWidth+4?'':'none'};
+ const step=d=>{const f=grid.firstElementChild;if(f)grid.scrollBy({left:d*(f.offsetWidth+24),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+ nav.children[0].addEventListener('click',()=>step(-1));nav.children[1].addEventListener('click',()=>step(1));
+ new ResizeObserver(fitG).observe(grid);
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show([...bar.children].indexOf(b));grid.scrollLeft=0;fitG()}});
+ show(0);fitG();
 }
 V.sc={id:'sc',h:'SportsCenter',y:'2026',c:'Post partido Pumas vs. Sudáfrica',k:'n',img:'img/estudio-rojo.jpg',yt:'or635Y-8P1c'};
 
@@ -278,7 +283,7 @@ const vl=[['Final URBA Top 14','2026','l','https://www.instagram.com/reel/Dfh_8c
 const reel=document.getElementById('reel');
 reel.innerHTML=vl.map(([h,y,k,url,cat,img,pos])=>`<a class="vid" href="${url}" target="_blank" rel="noopener" aria-label="${h}, abrir en redes">${thumb(k,1,img).replace('<img ',pos?`<img style="object-position:${pos}" `:'<img ')}<span class="cap"><h3>${h}</h3><small>${y}</small></span><span class="cat">${cat} ↗</span></a>`).join('');
 const go=d=>{const w=reel.firstElementChild.offsetWidth+20;reel.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-const rc=document.querySelector('.rc');const fit=()=>{rc.style.display=reel.scrollWidth>reel.clientWidth+4?'':'none'};const rro=new ResizeObserver(fit);rro.observe(reel);
+const rc=document.getElementById('prev').parentElement;const fit=()=>{rc.style.display=reel.scrollWidth>reel.clientWidth+4?'':'none'};const rro=new ResizeObserver(fit);rro.observe(reel);
 document.getElementById('prev').addEventListener('click',()=>go(-1));
 document.getElementById('next').addEventListener('click',()=>go(1));
 reel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
